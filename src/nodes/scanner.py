@@ -1,12 +1,12 @@
-from core.schema import ScannerSchema
-from core.state import overallstate,WorkerState
+from src.core.schema import ScannerSchema
+from src.core.state import WorkerState
 from ulits.llms import get_structred_llm
-from core.logger import get_logger
+from src.core.logger import get_logger
 
 
 logger=get_logger("Scanner")
 
-structred_llm=get_structred_llm("gemini-2.5-flash",ScannerSchema)
+structred_llm=get_structred_llm("gemini-3.8-flash",ScannerSchema)
 logger.info("Structred_llm is iniliaze")
 
 def scanner_node(state:WorkerState)->WorkerState:
@@ -32,10 +32,12 @@ def scanner_node(state:WorkerState)->WorkerState:
             "candidate_name":response.candidate_name,
             "candidate_email":response.candidate_email,
             "scan_summary":response.scan_summary,
-            "is_accepted":response.is_accepted}
+            "is_accepted":response.is_accepted,
+            "worker_id":worker_id,
+            "itreations_num":0}
 
         return finiding
 
     except Exception as e:
-        logger.error("We have Error in Scanner Node: ",e)
+        logger.error(f"We have Error in Scanner Node:{e}")
         raise e

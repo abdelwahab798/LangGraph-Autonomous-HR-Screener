@@ -1,7 +1,7 @@
 import logging
 import os
 
-Log_folder=os.getenv("APP_LOG_DIR")
+Log_folder=os.getenv("APP_LOG_DIR","logs")
 def get_logger(file_name):
     logger=logging.getLogger(file_name)
     os.makedirs(Log_folder,exist_ok=True)

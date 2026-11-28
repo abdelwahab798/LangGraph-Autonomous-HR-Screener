@@ -1,14 +1,14 @@
-from core.logger import get_logger
-from core.state import WorkerState
+from src.core.logger import get_logger
+from src.core.state import WorkerState
 from ulits.llms import get_structred_llm
-from core.schema import GeneratorSchema
+from src.core.schema import GeneratorSchema
 
 logger=get_logger("Genrator")
-structerd_llm=get_structred_llm("gemini-2.5-flash",GeneratorSchema)
+structerd_llm=get_structred_llm("gemini-3.8-flash",GeneratorSchema)
 logger.info("Structred llm iniliaze done")
 
 
-def genrator_node_f(state:WorkerState)->dict:
+def genrator_node(state:WorkerState)->dict:
     try:
         job_description=state["job_description"]
         cv=state["cv"]

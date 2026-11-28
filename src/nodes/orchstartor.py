@@ -1,5 +1,5 @@
-from core.state import overallstate
-from core.logger import get_logger
+from src.core.state import overallstate
+from src.core.logger import get_logger
 from langgraph.types import Send
 
 
@@ -9,19 +9,20 @@ def orchstartor_node(state:overallstate)->list[Send]:
     try:
         logger.info("Orchstartor Starting...")
         job_description=state["job_description"]
-        logger.info("Job Description: ",state["job_description"],)
+        logger.info(f"Job Description:{state["job_description"]}")
 
         return [
-            Send("Scanner",
+            Send("process_cv",
             {
-                "cv_text":cv_text,
+                "cv":item,
                 "worker_id": idx,
-                "job_description": state["job_description"],
+                "job_description": job_description,
                 "iteration_num": 0,
             },
             )
-        for idx,cv_text in enumerate(state["cv"],start=1)
+        for idx,item in enumerate(state["cv"],start=1)
         ]
+    
     except Exception as e:
-        logger.error("Error in Orchstartor: ",e)
+        logger.error(f"Error in Orchstartor: {e}")
         raise e
