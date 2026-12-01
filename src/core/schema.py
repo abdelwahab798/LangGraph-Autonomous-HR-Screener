@@ -8,11 +8,20 @@ class ScannerSchema(BaseModel):
     is_accepted: bool = Field(description="True if candidate matches job description requirements, else False")
 
 class GeneratorSchema(BaseModel):
-    technical_questions: List[str] = Field(
-        description="Tailored technical interview questions combining job requirements with the candidate's specific projects and skills")
+    techincal_questions: List[str] = Field(
+        description="List of 6 to 10 deep, specific technical interview questions tailored to the candidate's CV and job description. Must NOT be empty.",min_length=5)
 
 class EvaluatorSchema(BaseModel):
-    overall_score: int = Field(description="Overall quality score from 1 to 10", ge=1, le=10)
-    eval_summary: str = Field(description="Constructive feedback summarizing why questions passed or how to improve them")
-    strengths: List[str] = Field(description="Questions that are strong, deep, and well-tailored")
-    weaknesses: List[str] = Field(description="Questions that are generic or need improvement")
+    overall_score: int = Field(
+        ge=1, le=10,
+        description="Quality score (1-10) of the GENERATED INTERVIEW QUESTIONS ONLY (NOT the candidate). Score >= 7 means the questions are sharp, non-generic, and tailored to the CV & JD."
+    )
+    eval_summary: str = Field(
+        description="Critique of the generated interview questions' quality, depth, and alignment with the CV and Job Description. Do NOT evaluate the candidate."
+    )
+    strengths: list[str] = Field(
+        description="What is good about the generated questions (e.g., probes real projects, tests edge cases, avoids generic textbook questions)."
+    )
+    weaknesses: list[str] = Field(
+        description="Flaws in the generated questions and actionable feedback for the Generator to improve them in the next iteration (e.g., too theoretical, missing coverage of a key JD skill)."
+    )

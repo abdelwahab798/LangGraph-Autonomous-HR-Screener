@@ -4,20 +4,35 @@ from ulits.llms import get_structred_llm
 from src.core.schema import EvaluatorSchema
 
 logger=get_logger("Evaluator")
-structerd_llm=get_structred_llm("gemini-3.8-pro",EvaluatorSchema)
+structerd_llm=get_structred_llm("openrouter/free",EvaluatorSchema)
 logger.info("Structred llm iniliaze done")
 
 
 def evaluator_node(state:WorkerState)->dict:
     try:
-        job_description=state["job_description"]
-        cv=state["cv"]
-        summary=state["scan_summary"]
+        job_description=state["job_description_data"]
+        cv=state["cv_data"]
         techincal_q=state["techincal_questions"]
         itreation=state["itreations_num"]
 
-        prompt=f""" You are Tehcincal Lead eval this specif techical questions for this candiate cv: {cv} and this a summary of cv {summary} with this job description {job_description} to test his knowladge and make make a overall_score for questions -
-          eval_summary - strengths - weaknesses  """
+        prompt=f""" You are a Senior Technical Interview Lead acting as a Quality Assurance Evaluator for INTERVIEW QUESTIONS.
+
+IMPORTANT RULE:
+- Do NOT evaluate the candidate. The candidate has ALREADY been screened and accepted.
+- Your ONLY job is to evaluate the quality of the GENERATED TECHNICAL QUESTIONS below against the Job Description and Candidate CV.
+
+Evaluation Criteria for the Questions:
+1. Specificity: Do the questions directly reference the candidate's actual projects, tools, and claims from their CV instead of generic textbook definitions?
+2. JD Alignment: Do they cover the core technical requirements in the Job Description?
+3. Depth & Probe Quality: Do they test architectural trade-offs, debugging, edge cases, and real understanding (not just "What is X?")?
+4. Actionable Feedback: If score < 7, list exact improvements in 'weaknesses' so the Generator can rewrite better questions.
+
+Job Description:{job_description}
+
+Candidate CV (reference context only):{cv}
+
+Generated Technical Questions to Evaluate:
+{techincal_q}"""
 
         response=structerd_llm.invoke(prompt)
         logger.info(f"Eval_overall_score: {response.overall_score}|Eval_summary: {response.eval_summary} |  Strengths: {response.strengths} | Weaknesses: {response.weaknesses} ")

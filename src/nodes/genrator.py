@@ -4,14 +4,14 @@ from ulits.llms import get_structred_llm
 from src.core.schema import GeneratorSchema
 
 logger=get_logger("Genrator")
-structerd_llm=get_structred_llm("gemini-3.8-flash",GeneratorSchema)
+structerd_llm=get_structred_llm("openrouter/free",GeneratorSchema)
 logger.info("Structred llm iniliaze done")
 
 
 def genrator_node(state:WorkerState)->dict:
     try:
-        job_description=state["job_description"]
-        cv=state["cv"]
+        job_description=state["job_description_data"]
+        cv=state["cv_data"]
         summary=state["scan_summary"]
         itreation=state["itreations_num"]
 

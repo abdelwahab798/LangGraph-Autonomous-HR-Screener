@@ -6,14 +6,14 @@ from src.core.logger import get_logger
 
 logger=get_logger("Scanner")
 
-structred_llm=get_structred_llm("gemini-3.8-flash",ScannerSchema)
+structred_llm=get_structred_llm("openrouter/free",ScannerSchema)
 logger.info("Structred_llm is iniliaze")
 
 def scanner_node(state:WorkerState)->WorkerState:
     try:
+        job_description=state["job_description_data"]
         worker_id=state["worker_id"]
-        cv=state["cv"]
-        job_description=state["job_description"]
+        cv=state["cv_data"]
         logger.info(f"Woker_Id:{worker_id},Initialized is done")
 
         prompt=f"""

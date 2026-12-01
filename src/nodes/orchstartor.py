@@ -14,9 +14,9 @@ def orchstartor_node(state:overallstate)->list[Send]:
         return [
             Send("process_cv",
             {
-                "cv":item,
+                "cv_data":item,
                 "worker_id": idx,
-                "job_description": job_description,
+                "job_description_data": job_description,
                 "iteration_num": 0,
             },
             )

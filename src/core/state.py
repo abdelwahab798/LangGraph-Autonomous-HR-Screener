@@ -6,12 +6,13 @@ class overallstate(TypedDict):
     worker_findings: Annotated[List[dict], add]
     cv:list[dict]
 
+
 class WorkerState(TypedDict):
 
 # Orchstartor Input
-    cv:str
+    cv_data:str
     worker_id: int
-    job_description: str
+    job_description_data: str
 
 # candiate data
     candidate_name:str
