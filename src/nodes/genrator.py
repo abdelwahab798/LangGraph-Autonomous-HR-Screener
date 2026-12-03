@@ -1,6 +1,6 @@
 from src.core.logger import get_logger
 from src.core.state import WorkerState
-from ulits.llms import get_structred_llm
+from ulits.helpers import get_structred_llm
 from src.core.schema import GeneratorSchema
 
 logger=get_logger("Genrator")
