@@ -23,14 +23,15 @@ def genrator_node(state:WorkerState)->dict:
 
             prompt=f"""You are Tehcincal Lead make a specif techical questions this 
             strngths: {strengths} | weaknesses: {weaknesses} | summary: {eval_summary} | and this old questions: {techincal_q}
-            make a another techincal question depented in (strngths,weaknesses,summary"""
+            make a another techincal question depented in (strngths,weaknesses) without any emojes
+            """
             response=structerd_llm.invoke(prompt)
             logger.info(f"Tehcincal Questions: {response.techincal_questions}")
             return{"techincal_questions":response.techincal_questions}
 
         if itreation==0:
 
-            prompt=f""" You are Tehcincal Lead make a specif techical questions for this candiate cv: {cv} and this a summary of cv {summary} with this job description {job_description} and about his projects to test his knowladge"""
+            prompt=f""" You are Tehcincal Lead make a specif techical questions for this candiate cv: {cv} and this a summary of cv {summary} with this job description {job_description} and about his projects to test his knowladge without any emojes"""
 
             response=structerd_llm.invoke(prompt)
             logger.info(f"Tehcincal Questions: {response.techincal_questions}")

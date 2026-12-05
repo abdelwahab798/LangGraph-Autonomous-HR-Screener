@@ -1,8 +1,9 @@
-import json
 from pathlib import Path
 from ulits.Reader import load_cvs_from_folder
 from src.graph.workflow import graph  
 from src.core.logger import get_logger
+from src.database.builder import save_hr_data
+from ulits.helpers import init_db
 
 logger = get_logger("MainTest")
 
@@ -22,14 +23,20 @@ def run_test():
     - Experience deploying ML models via FastAPI and Docker.
     - Familiarity with SQL or vector databases (Qdrant, FAISS).
     """
+    init_db()
+    batch_id="a1"
+    save_hr_data(batch_id,"a1",sample_jd)
+
+    
 
     initial_state = {
         "job_description": sample_jd,
         "cv": cvs_list,
         "worker_findings": [],
+        "batch_id":batch_id
     }
 
-    logger.info(f"Starting LangGraph workflow for {len(cvs_list)} CVs...")
+    logger.info(f"Starting LangGraph workflow for {len(cvs_list)} CVs...for batch_id: {batch_id}")
 
     final_state = graph.invoke(initial_state)
 

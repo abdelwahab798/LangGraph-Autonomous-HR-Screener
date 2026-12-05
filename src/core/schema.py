@@ -9,7 +9,7 @@ class ScannerSchema(BaseModel):
 
 class GeneratorSchema(BaseModel):
     techincal_questions: List[str] = Field(
-        description="List of 6 to 10 deep, specific technical interview questions tailored to the candidate's CV and job description. Must NOT be empty.",min_length=5)
+        description="List of 3 to 6 deep, specific technical interview questions tailored to the candidate's CV and job description. Must NOT be empty.")
 
 class EvaluatorSchema(BaseModel):
     overall_score: int = Field(

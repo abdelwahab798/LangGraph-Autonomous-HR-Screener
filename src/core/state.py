@@ -5,6 +5,8 @@ class overallstate(TypedDict):
     job_description: str
     worker_findings: Annotated[List[dict], add]
     cv:list[dict]
+    batch_id: Annotated[str, lambda a, b: a]
+    
 
 
 class WorkerState(TypedDict):
@@ -36,5 +38,6 @@ class WorkerState(TypedDict):
 
 # Bridge back to OverallState
     worker_findings: Annotated[List[dict], add]
+    batch_id_data:str
 
 

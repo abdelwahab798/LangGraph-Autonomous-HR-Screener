@@ -28,20 +28,20 @@ def save_candidate_data(batch_id:str,
                     email_draft:str,
                     scan_summary:str,
                     is_accepted:bool,
-                    technical_questions: list[str] | None = None,
-                    cv_filename: str | None = None,
+                    techincal_questions: list[str] | None = None,
+                    cv_text: str | None = None,
                     hr_decision: str = "approved",
                     email_sent: bool = False):
     try:
     
         db=SessionLocal()
         record=CandidateResult(batch_id=batch_id,
-                    cv_filename=cv_filename,
+                    cv_text=cv_text,
                     candidate_name=candidate_name,
                     candidate_email=candidate_email,
                     scan_summary=scan_summary,
                     is_accepted=is_accepted,
-                    technical_questions=technical_questions or [],
+                    techincal_questions=techincal_questions,
                     email_draft=email_draft,
                     hr_decision=hr_decision,
                     email_sent=email_sent)
