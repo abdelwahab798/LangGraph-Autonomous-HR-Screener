@@ -52,7 +52,7 @@ Talent Acquisition Team
 
 
 
-    logger.info(f"[Worker {worker_id}] Accepted email & interview pack ready for {candidate_name}.")
+    logger.info(f"[Worker {worker_id}] Accepted email & interview pack ready for {candidate_name}, batch_id: {batch_id}")
     return {
         "accepted_email": accepted_email,
         "worker_findings": [finding],
@@ -97,7 +97,7 @@ Talent Acquisition Team
         email_draft=reject_email,
         cv_text=cv_data,is_accepted=False,scan_summary=scan_summary,techincal_questions=[])
 
-    logger.info(f"[Worker {worker_id}] Rejection email ready for {candidate_name}.")
+    logger.info(f"[Worker {worker_id}] Rejection email ready for {candidate_name}., batch_id: {batch_id}")
     return {
         "rejection_email": reject_email,
         "worker_findings": [finding],

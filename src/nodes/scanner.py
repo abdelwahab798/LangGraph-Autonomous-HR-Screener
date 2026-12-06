@@ -14,6 +14,7 @@ def scanner_node(state:WorkerState)->WorkerState:
         job_description=state["job_description_data"]
         worker_id=state["worker_id"]
         cv=state["cv_data"]
+        batch_id=state["batch_id_data"]
         logger.info(f"Woker_Id:{worker_id},Initialized is done")
 
         prompt=f"""
@@ -26,7 +27,7 @@ def scanner_node(state:WorkerState)->WorkerState:
         {cv}
         """
         response=structred_llm.invoke(prompt)
-        logger.info(f"[Worker {worker_id}] Candidate: {response.candidate_name} | Accepted: {response.is_accepted}")
+        logger.info(f"[Worker {worker_id}] Candidate: {response.candidate_name} | Accepted: {response.is_accepted} | batch_id: {batch_id}")
 
         finiding={
             "candidate_name":response.candidate_name,
@@ -34,6 +35,7 @@ def scanner_node(state:WorkerState)->WorkerState:
             "scan_summary":response.scan_summary,
             "is_accepted":response.is_accepted,
             "worker_id":worker_id,
+            "batch_id_data":batch_id,
             "itreations_num":0}
 
         return finiding

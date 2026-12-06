@@ -24,8 +24,8 @@ def run_test():
     - Familiarity with SQL or vector databases (Qdrant, FAISS).
     """
     init_db()
-    batch_id="a1"
-    save_hr_data(batch_id,"a1",sample_jd)
+    
+    batch_id=save_hr_data("a1","a1",sample_jd)
 
     
 

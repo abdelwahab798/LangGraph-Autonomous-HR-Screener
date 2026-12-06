@@ -5,7 +5,7 @@ class overallstate(TypedDict):
     job_description: str
     worker_findings: Annotated[List[dict], add]
     cv:list[dict]
-    batch_id: Annotated[str, lambda a, b: a]
+    batch_id: str
     
 
 
