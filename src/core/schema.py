@@ -5,6 +5,7 @@ class ScannerSchema(BaseModel):
     candidate_name: str = Field(description="Full name of the candidate extracted from the CV")
     candidate_email: str = Field(description="Email address of the candidate extracted from the CV")
     scan_summary: str = Field(description="Summary of candidate's projects, education, experience, and skills (or flaws if rejected)")
+    
     is_accepted: bool = Field(description="True if candidate matches job description requirements, else False")
 
 class GeneratorSchema(BaseModel):

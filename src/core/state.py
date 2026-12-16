@@ -1,11 +1,17 @@
 from typing import TypedDict, List, Annotated
 from operator import add
 
+from sqlalchemy import Boolean
+
 class overallstate(TypedDict):
     job_description: str
-    worker_findings: Annotated[List[dict], add]
     cv:list[dict]
     batch_id: str
+    worker_findings: Annotated[List[dict], add]
+    pending_email:Annotated[List[dict], add]
+    sent_emails: Annotated[List[dict], add]
+    hr_accepted: Boolean
+    
     
 
 
@@ -21,23 +27,26 @@ class WorkerState(TypedDict):
     candidate_email:str
     scan_summary:str
     itreations_num : int
-    is_accepted:bool
+    is_accepted: bool
+
+# Email
+    subject:str
+    body:str
 
 # optimize
     eval_overall_score:int
     strengths:list[str]
     weaknesses:list[str]
-# if rejection
-    rejection_email:str
+
 
 # if accepted
     eval_summary:str
     techincal_questions:list[str]
-    accepted_email:str
 
 
 # Bridge back to OverallState
     worker_findings: Annotated[List[dict], add]
     batch_id_data:str
+   
 
 
