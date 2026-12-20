@@ -3,14 +3,13 @@ from operator import add
 
 from sqlalchemy import Boolean
 
-class overallstate(TypedDict):
+class Overallstate(TypedDict):
     job_description: str
     cv:list[dict]
     batch_id: str
     worker_findings: Annotated[List[dict], add]
     pending_email:Annotated[List[dict], add]
-    sent_emails: Annotated[List[dict], add]
-    hr_accepted: Boolean
+    hr_decision: Boolean
     
     
 

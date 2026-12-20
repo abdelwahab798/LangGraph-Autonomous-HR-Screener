@@ -60,8 +60,6 @@ def send_gmail_message(to: str, subject: str, body: str) -> dict:
         "status": "sent",
         "message_id": sent.get("id"),
         "to": to,
+        "email_sent":True
     }
 
-
-if __name__ == "__main__":
-    mcp.run(transport="stdio")
