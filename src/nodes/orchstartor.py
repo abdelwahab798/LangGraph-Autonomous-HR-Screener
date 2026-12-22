@@ -19,7 +19,7 @@ def orchstartor_node(state:overallstate)->list[Send]:
                 "batch_id_data":batch_id,
                 "worker_id": idx,
                 "job_description_data": job_description,
-                "iteration_num": 0,
+                "itreations_num": 0,
             },
             )
         for idx,item in enumerate(state["cv"],start=1)

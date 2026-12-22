@@ -9,7 +9,7 @@ class Overallstate(TypedDict):
     batch_id: str
     worker_findings: Annotated[List[dict], add]
     pending_email:Annotated[List[dict], add]
-    hr_decision: Boolean
+    hr_decision: bool
     
     
 
@@ -45,6 +45,7 @@ class WorkerState(TypedDict):
 
 # Bridge back to OverallState
     worker_findings: Annotated[List[dict], add]
+    pending_email: Annotated[List[dict], add]
     batch_id_data:str
    
 

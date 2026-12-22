@@ -50,7 +50,7 @@ Talent Acquisition Team
                         body=body,scan_summary=scan_summary,techincal_questions=techincal_questions,cv_text=cv_text,email_sent=False,is_accepted=is_accepted)
     logger.info("save candidate data is done")
     return {"subject": subject,"body":body,
-            "pending_email":[draft_item]}
+            "pending_email_data":[draft_item]}
 
 
 def build_reject_email(state: WorkerState) -> dict:
@@ -99,7 +99,7 @@ Talent Acquisition Team
                         candidate_email=candidate_email,subject=subject,
                         body=body,scan_summary=scan_summary,techincal_questions=techincal_questions,cv_text=cv_text,email_sent=False,is_accepted=is_accepted)
     logger.info("save candidate data is done")
-    return {"pending_email":[draft_item]}
+    return {"pending_email_data":[draft_item]}
 
 
     
